@@ -32,5 +32,10 @@ COPY --from=builder /app/dist ./dist
 # Expose application port
 EXPOSE 5000
 
-# Start the application
+# Copy migration script
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# Run migrations then start the application
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["node", "dist/main"]

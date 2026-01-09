@@ -33,6 +33,12 @@ PGPASSWORD=viva_meal_password psql -h localhost -U viva_meal -d viva_meal
 
 # Create database (first time setup)
 createdb viva_meal
+
+# Migration commands
+yarn migration:generate <migration-name>  # Generate migration from entity changes
+yarn migration:run                         # Run pending migrations
+yarn migration:revert                      # Revert last migration
+yarn migration:show                        # Show all migrations and their status
 ```
 
 ## Project Overview

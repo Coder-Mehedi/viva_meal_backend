@@ -13,5 +13,10 @@ COPY . .
 # Expose application port
 EXPOSE 5000
 
-# Start in development mode with hot-reload
+# Copy migration script
+COPY docker-entrypoint-dev.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint-dev.sh
+
+# Run migrations then start in development mode
+ENTRYPOINT ["docker-entrypoint-dev.sh"]
 CMD ["yarn", "start:dev"]
