@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Put,
+  Delete,
   Body,
   Param,
   Query,
@@ -91,6 +92,20 @@ export class MealsController {
   })
   async getAttendanceByDate(@Param('date') date: string) {
     return this.mealsService.getAttendanceByDate(date);
+  }
+
+  @Delete('attendance/:date')
+  @ApiOperation({
+    summary: 'Delete meal attendance for a specific date',
+  })
+  @ApiResponse({ status: 200, description: 'Attendance deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Attendance not found' })
+  async deleteAttendance(
+    @Request() req: AuthenticatedRequest,
+    @Param('date') date: string,
+  ) {
+    await this.mealsService.deleteAttendance(req.user.id, date);
+    return { message: 'Attendance deleted successfully', date };
   }
 
   @Put('admin/attendance/:userId/:date')

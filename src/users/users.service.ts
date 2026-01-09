@@ -51,12 +51,27 @@ export class UsersService {
     return await this.userRepository.findOne({ where: { email } });
   }
 
+  async findByPhone(phone: string) {
+    return await this.userRepository.findOne({ where: { phone } });
+  }
+
+  async findByEmailOrPhone(identifier: string) {
+    return await this.userRepository.findOne({
+      where: [
+        { email: identifier },
+        { phone: identifier },
+      ],
+    });
+  }
+
   async update(id: string, updateUserDto: UpdateUserDto) {
     await this.userRepository.update(id, updateUserDto);
     return this.findOne(id);
   }
 
   async remove(id: string) {
+    await this.findOne(id);
     await this.userRepository.delete(id);
+    return { message: 'User deleted successfully', userId: id };
   }
 }

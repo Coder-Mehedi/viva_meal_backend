@@ -7,6 +7,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { MealsModule } from './meals/meals.module';
+import { EmailModule } from './email/email.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { MealsModule } from './meals/meals.module';
       }),
       inject: [ConfigService],
     }),
+    EmailModule,
     UsersModule,
     AuthModule,
     MealsModule,

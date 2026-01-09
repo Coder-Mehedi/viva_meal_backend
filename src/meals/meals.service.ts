@@ -10,9 +10,11 @@ import { MealActivityResponse } from './types/meal-activity.types';
 
 @Injectable()
 export class MealsService {
-  // Time limits (in hours)
-  private readonly LUNCH_TIME_LIMIT = 11; // 11 AM
-  private readonly SNACKS_TIME_LIMIT = 16; // 4 PM (16:00)
+  // Time limits (in hours and minutes)
+  private readonly LUNCH_TIME_LIMIT_HOUR = 10;
+  private readonly LUNCH_TIME_LIMIT_MINUTE = 30; // 10:30 AM
+  private readonly SNACKS_TIME_LIMIT_HOUR = 14;
+  private readonly SNACKS_TIME_LIMIT_MINUTE = 30; // 2:30 PM
 
   constructor(
     @InjectRepository(MealAttendance)
@@ -39,13 +41,21 @@ export class MealsService {
     }
 
     const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
 
-    if (mealType === 'lunch' && currentHour >= this.LUNCH_TIME_LIMIT) {
-      throw new MealTimeLimitException('lunch', '11 AM');
+    // Convert current time to minutes for easy comparison
+    const currentTimeInMinutes = currentHour * 60 + currentMinute;
+    const lunchLimitInMinutes =
+      this.LUNCH_TIME_LIMIT_HOUR * 60 + this.LUNCH_TIME_LIMIT_MINUTE;
+    const snacksLimitInMinutes =
+      this.SNACKS_TIME_LIMIT_HOUR * 60 + this.SNACKS_TIME_LIMIT_MINUTE;
+
+    if (mealType === 'lunch' && currentTimeInMinutes >= lunchLimitInMinutes) {
+      throw new MealTimeLimitException('lunch', '10:30 AM');
     }
 
-    if (mealType === 'snacks' && currentHour >= this.SNACKS_TIME_LIMIT) {
-      throw new MealTimeLimitException('snacks', '4 PM');
+    if (mealType === 'snacks' && currentTimeInMinutes >= snacksLimitInMinutes) {
+      throw new MealTimeLimitException('snacks', '2:30 PM');
     }
   }
 

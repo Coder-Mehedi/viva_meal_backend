@@ -10,16 +10,36 @@ import {
 import { UserRole } from '../../users/entities/user.entity';
 
 export class RegisterDto {
-  @ApiProperty({ example: 'user@example.com' })
+  @ApiProperty({
+    example: 'user@example.com',
+    description: 'Email address',
+    required: false,
+  })
+  @IsOptional()
   @IsEmail({}, { message: 'Please provide a valid email address' })
-  email!: string;
+  email?: string;
 
-  @ApiProperty({ example: 'John Doe' })
+  @ApiProperty({
+    example: '+1234567890',
+    description: 'Phone number',
+    required: false,
+  })
+  @IsOptional()
+  @IsString()
+  phone?: string;
+
+  @ApiProperty({
+    example: 'John Doe',
+    description: 'Full name',
+  })
   @IsString()
   @MinLength(2, { message: 'Name must be at least 2 characters long' })
   name!: string;
 
-  @ApiProperty({ example: 'SecurePass123!' })
+  @ApiProperty({
+    example: 'SecurePass123!',
+    description: 'Password (minimum 6 characters)',
+  })
   @IsString()
   @MinLength(6, { message: 'Password must be at least 6 characters long' })
   password!: string;
