@@ -30,7 +30,7 @@ RUN yarn install --prod --frozen-lockfile
 COPY --from=builder /app/dist ./dist
 
 # Expose application port
-EXPOSE 3000
+EXPOSE 5000
 
 # Start the application
 CMD ["node", "dist/main"]
